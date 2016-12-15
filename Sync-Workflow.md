@@ -1,6 +1,6 @@
 The PhatNoise sync workflow typically proceeds as described presently.
 
-### File Synchronization
+## File Synchronization
 
 A unison/rsync like synchronization is started between the local music library and the mount point of the `PHTDATA` FAT-32 mount point. At least three different types of sync are possible:
 
@@ -15,7 +15,7 @@ A unison/rsync like synchronization is started between the local music library a
 
 For our purposes, we will only consider option one above, unidirectional sync from the host machine to the PhatNoise hard drive.
 
-### CSV "Database" Generation
+## CSV "Database" Generation
 
 Common tab-delimited CSV file format, using pipe characters only as an example:
 
@@ -78,22 +78,22 @@ These variables will now be explained.
 
 There are four of these tab-delimited CSV databases, `tracks.db`, `artist.db`, `album.db`, and `genre.db`. The only difference between them is the apparent sort order, which is now described.
 
-#### `tracks.db` Sort Order
+### `tracks.db` Sort Order
 
 In my local database, this file is sorted by track name, then artist name, then album name, then track number, then presumably by track name.
 
-#### `artist.db` Sort Order
+### `artist.db` Sort Order
 
 In my local database, this file is sorted by artist name, album name, then track number, then presumably by track name.
 
-#### `album.db` Sort Order
+### `album.db` Sort Order
 
 In my local database, this file is sorted in the same order as `artist.db`. This is presumably so that when seeking between albums, they will be aggregated by their artist.
 
-#### `genre.db` Sort Order
+### `genre.db` Sort Order
 
 In my local database, this file is sorted by genre name. What would be more ideal would be to sort by genre name, then artist name, then album name, then track number, then track name.
 
-### Index Generation
+## Index Generation
 
 PhatNoise uses signed, little-endian, 32-bit integers in its index files. 

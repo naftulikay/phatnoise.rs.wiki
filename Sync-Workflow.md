@@ -14,3 +14,13 @@ A unison/rsync like synchronization is started between the local music library a
     - Presumably no files are deleted.
 
 For our purposes, we will only consider option one above, unidirectional sync from the host machine to the PhatNoise hard drive.
+
+### CSV "Database" Generation
+
+Common tab-delimited CSV file format, using pipe characters only as an example:
+
+```
+/dos/data/${file_path}|${track_title}|${artist}|${album}|${genre}|${duration}|${source_path}|${track_number}
+```
+
+These variables will now be explained.

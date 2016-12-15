@@ -137,4 +137,15 @@ For each artist, album, and genre, a `num_tracks.db` file exists which details h
 
 For example, if there are only four genres, the first four bytes of this file will look like `00000004` in hexadecimal. The next four bytes will signify how many tracks exist in the genre file at `1.idx`, if there are 256 tracks related to this genre, the value in hex will be `00000100`, and so on.
 
+Track count index files live in the following locations:
+
+<dl>
+  <dt>Artists</dt>
+  <dd><code>Profiles/${profile_name}/Artists/num_tracks.db</code></dd>
+  <dt>Albums</dt>
+  <dd><code>Profiles/${profile_name}/Albums/num_tracks.db</code></dd>
+  <dt>Genres</dt>
+  <dd><code>Profiles/${profile_name}/Genres/num_tracks.db</code></dd>
+</dl>
+
 #### Alphabet Indexes

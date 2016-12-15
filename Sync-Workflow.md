@@ -29,7 +29,15 @@ These variables will now be explained.
   <tbody>
     <tr>
       <th><code>relative_file_path</code></th>
-      <td>File path relative to the root of <code>PHTDATA</code>.</td>
+      <td>File path to the media file relative to the root of <code>PHTDATA</code>. Lowercase because it's FAT-32.</td>
+    </tr>
+    <tr>
+      <th><code>track_title</code></th>
+      <td>The title of the track.</td>
+    </tr>
+    <tr>
+      <th><code>artist</code></th>
+      <td>Album artist, artist, or <code>Unknown Artist</code> in that order of preference.</td>
     </tr>
   </tbody>
 </table>

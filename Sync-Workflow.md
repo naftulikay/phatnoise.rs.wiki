@@ -147,3 +147,20 @@ Track count index files live in the following locations:
   <dt>Genres</dt>
   <dd><code>Profiles/${profile_name}/Genres/num_tracks.db</code></dd>
 </dl>
+
+#### Alphabet Indexes
+
+In addition, PhatNoise organizes artists, albums, and genres alphabetically, allowing seeking to the first artist under the letter `Q`, and so on and so forth. Index files are created for each letter of the alphabet in every profile's `Artists`, `Albums`, and `Genres` directories. These files are called `alpha.db`.
+
+This file consists of twenty-six 32-bit signed integers. Each integer is for some reason zero-indexed, so a value of 5 refers to `6.idx` in the same folder. Each integer here should refer to the first artist, album, or genre beginning with the given letter. Therefore, if the first artist under `B` is located at `8.idx`, then the second 32-bit integer in this file should have the hexadecimal value of `00000007`, or `7`, due to the strange zero-based-ness.
+
+These files live in the following locations:
+
+<dl>
+  <dt>Artists</dt>
+  <dd><code>Profiles/${profile_name}/Artists/alpha.db</code></dd>
+  <dt>Albums</dt>
+  <dd><code>Profiles/${profile_name}/Albums/alpha.db</code></dd>
+  <dt>Genres</dt>
+  <dd><code>Profiles/${profile_name}/Genres/alpha.db</code></dd>
+</dl>

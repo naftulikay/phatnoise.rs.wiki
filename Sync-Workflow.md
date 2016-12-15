@@ -78,6 +78,8 @@ These variables will now be explained.
 
 There are four of these tab-delimited CSV databases, `tracks.db`, `artist.db`, `album.db`, and `genre.db`. The only difference between them is the apparent sort order, which is now described.
 
+> **NOTE:** Apparently PhatNoise no longer uses `artist.db`, `album.db`, and `genre.db`, but whatever, imma generate them anyway.
+
 ### `tracks.db` Sort Order
 
 In my local database, this file is sorted by track name, then artist name, then album name, then track number, then presumably by track name.
@@ -107,3 +109,22 @@ The first 4 bytes is a 32-bit signed integer indicating how many tracks there ar
 Every subsequent set of 4 bytes is another 32-bit signed integer indicating a position in bytes to seek to in `tracks.db` to extract track information. The first track will obviously be at byte 0, the second track will be immediately adjacent to the newline character at the end of the first line, etc. 
 
 > **NOTE:** A track's ID is its one-based index in this file. Track sixteen would therefore live at 64 bytes into the file (`4 * 16 = 64`), and so on and so forth. In short a track's ID is its location in this file multiplied by 4.
+
+### Artist, Album, and Genre Indexes
+
+Each and every artist, album, and genre has its own series of indexes into `tracks.idx`. These are files named `%d.idx`, and is one based. Therefore, the first artist's index lives in `1.idx`. 
+
+These files live in the following directories on `PHTDATA`:
+
+<dl>
+  <dt>Artists</dt>
+  <dd><code>Profiles/${profile_name}/Artists/${index}.idx</code></dd>
+  <dt>Albums</dt>
+  <dd><code>Profiles/${profile_name}/Albums/${index}.idx</code></dd>
+  <dt>Genres</dt>
+  <dd><code>Profiles/${profile_name}/Genres/${index}.idx</code></dd>
+</dl>
+
+The file contents is a series of 32-bit signed integers for each track ID in `tracks.idx`. Please note the track ID above is a simple incrementing positive integer which tells PhatNoise how far to seek into `tracks.idx` to locate the track's byte position in `tracks.db`. Read the note above.
+
+Artist index files seem to be ordered similarly to `artist.db` above, album index files seem to be similarly ordered to `album.db`, and genre index files seem to be similarly ordered to `genre.db`.

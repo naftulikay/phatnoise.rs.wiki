@@ -93,3 +93,7 @@ In my local database, this file is sorted in the same order as `artist.db`. This
 #### `genre.db` Sort Order
 
 In my local database, this file is sorted by genre name. What would be more ideal would be to sort by genre name, then artist name, then album name, then track number, then track name.
+
+### Index Generation
+
+PhatNoise uses signed, little-endian, 32-bit integers in its index files. 

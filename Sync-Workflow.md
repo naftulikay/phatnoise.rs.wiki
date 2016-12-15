@@ -166,3 +166,11 @@ These files live in the following locations:
   <dt>Genres</dt>
   <dd><code>Profiles/${profile_name}/Genres/alpha.db</code></dd>
 </dl>
+
+### `tracks.dat` Generation
+
+FIXME
+
+## Playlist Synchronization
+
+Playlist synchronization is the penultimate step required to sync a PhatNoise system. 

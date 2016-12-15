@@ -75,3 +75,21 @@ These variables will now be explained.
     </tr>
   </tbody>
 </table>
+
+There are four of these tab-delimited CSV databases, `tracks.db`, `artist.db`, `album.db`, and `genre.db`. The only difference between them is the apparent sort order, which is now described.
+
+#### `tracks.db` Sort Order
+
+In my local database, this file is sorted by track name, then artist name, then album name, then track number, then presumably by track name.
+
+#### `artist.db` Sort Order
+
+In my local database, this file is sorted by artist name, album name, then track number, then presumably by track name.
+
+#### `album.db` Sort Order
+
+In my local database, this file is sorted in the same order as `artist.db`. This is presumably so that when seeking between albums, they will be aggregated by their artist.
+
+#### `genre.db` Sort Order
+
+In my local database, this file is sorted by genre name. What would be more ideal would be to sort by genre name, then artist name, then album name, then track number, then track name.

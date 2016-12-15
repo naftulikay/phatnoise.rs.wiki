@@ -169,7 +169,20 @@ These files live in the following locations:
 
 ### `tracks.dat` Generation
 
-FIXME
+Now that `tracks.db` exists, `tracks.idx` exists, and indexes for all artists, albums, and genres exist, it is now necessary to string them all together in the `tracks.dat` file. Each entry in this file can be expressed in the following 32 byte struct composed of eight 32-bit signed integers:
+
+```
+struct track_data {
+  int playlist;
+  int playlist_track;
+  int genre;
+  int genre_track;
+  int artist;
+  int artist_track;
+  int album;
+  int album_track;
+};
+```
 
 ## Playlist Synchronization
 

@@ -102,6 +102,8 @@ PhatNoise uses signed, little-endian, 32-bit integers in its index files. Index 
 
 An index into `tracks.db`. 
 
-The first 8 bytes is a 32-bit signed integer indicating how many tracks there are in `tracks.db`. 
+The first 4 bytes is a 32-bit signed integer indicating how many tracks there are in `tracks.db`. 
 
-Every subsequent set of 8 bytes is another 32-bit signed integer indicating a position in bytes to seek to in `tracks.db` to extract track information. The first track will obviously be at byte 0, the second track will be immediately adjacent to the newline character at the end of the first line, etc. 
+Every subsequent set of 4 bytes is another 32-bit signed integer indicating a position in bytes to seek to in `tracks.db` to extract track information. The first track will obviously be at byte 0, the second track will be immediately adjacent to the newline character at the end of the first line, etc. 
+
+> **NOTE:** A track's ID is its one-based index in this file. Track sixteen would therefore live at 64 bytes into the file (`4 * 16 = 64`), and so on and so forth. In short a track's ID is its location in this file multiplied by 4.

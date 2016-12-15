@@ -96,4 +96,12 @@ In my local database, this file is sorted by genre name. What would be more idea
 
 ## Index Generation
 
-PhatNoise uses signed, little-endian, 32-bit integers in its index files. 
+PhatNoise uses signed, little-endian, 32-bit integers in its index files. Index files are presumably used by the PhatNoise system to make seeking between tracks, artists, albums, and genres occur in constant time, ie without having to scan through an arbitrarily long `tracks.db`.
+
+### `tracks.idx`
+
+An index into `tracks.db`. 
+
+The first 8 bytes is a 32-bit signed integer indicating how many tracks there are in `tracks.db`. 
+
+Every subsequent set of 8 bytes is another 32-bit signed integer indicating a position in bytes to seek to in `tracks.db` to extract track information. The first track will obviously be at byte 0, the second track will be immediately adjacent to the newline character at the end of the first line, etc. 

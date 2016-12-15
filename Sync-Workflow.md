@@ -133,9 +133,9 @@ Artist index files seem to be ordered similarly to `artist.db` above, album inde
 
 #### Track Count Indexes
 
-For each artist, album, and genre, a `num_tracks.db` file exists which details how many tracks each artist, album, and genre contains. The format of this file is that it begins with a 32-bit signed integer with a count of how many artists, albums, and genres they are in total, and then each subsequent set of 4 bytes is another 32-bit signed integer representing how many tracks each artist, album, and genre contains.
+For each profile, in the `Albums`, `Artists`, and `Genres` directory of the current profile, a `num_tracks.db` file exists which details how many tracks each artist, album, and genre contains. The format of this file is that it begins with a 32-bit signed integer with a count of how many artists, albums, and genres there are in total, and then each subsequent set of 4 bytes is another 32-bit signed integer representing how many tracks each _individual_ artist, album, and genre contains.
 
-For example, if there are only four genres, the first four bytes of this file will look like `00000004` in hexadecimal. The next four bytes will signify how many tracks exist in the genre file at `1.idx`, if there are 256 tracks related to this genre, the value in hex will be `00000100`, and so on.
+For example, if there are only four genres, the first four bytes of this file in `Profiles/${profile_name}/Genres/num_tracks.db` will look like `00000004` in hexadecimal. The next four bytes will signify how many tracks exist in the genre file at `1.idx` in the same folder, if there are 256 tracks related to this genre, the value in hex will be `00000100`, and so on.
 
 Track count index files live in the following locations:
 
@@ -147,5 +147,3 @@ Track count index files live in the following locations:
   <dt>Genres</dt>
   <dd><code>Profiles/${profile_name}/Genres/num_tracks.db</code></dd>
 </dl>
-
-#### Alphabet Indexes

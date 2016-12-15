@@ -128,3 +128,13 @@ These files live in the following directories on `PHTDATA`:
 The file contents is a series of 32-bit signed integers for each track ID in `tracks.idx`. Please note the track ID above is a simple incrementing positive integer which tells PhatNoise how far to seek into `tracks.idx` to locate the track's byte position in `tracks.db`. Read the note above.
 
 Artist index files seem to be ordered similarly to `artist.db` above, album index files seem to be similarly ordered to `album.db`, and genre index files seem to be similarly ordered to `genre.db`.
+
+### Artist, Album, and Genre Track Number and Alphabet Indexes
+
+#### Track Count Indexes
+
+For each artist, album, and genre, a `num_tracks.db` file exists which details how many tracks each artist, album, and genre contains. The format of this file is that it begins with a 32-bit signed integer with a count of how many artists, albums, and genres they are in total, and then each subsequent set of 4 bytes is another 32-bit signed integer representing how many tracks each artist, album, and genre contains.
+
+For example, if there are only four genres, the first four bytes of this file will look like `00000004` in hexadecimal. The next four bytes will signify how many tracks exist in the genre file at `1.idx`, if there are 256 tracks related to this genre, the value in hex will be `00000100`, and so on.
+
+#### Alphabet Indexes

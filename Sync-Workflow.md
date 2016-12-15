@@ -131,6 +131,8 @@ Artist index files seem to be ordered similarly to `artist.db` above, album inde
 
 ### Artist, Album, and Genre Track Number and Alphabet Indexes
 
+A global index is kept for all artists, all albums, and all genres. An alphabet-based index is also similarly kept for all artists, all albums, and all genres.
+
 #### Track Count Indexes
 
 For each profile, in the `Albums`, `Artists`, and `Genres` directory of the current profile, a `num_tracks.db` file exists which details how many tracks each artist, album, and genre contains. The format of this file is that it begins with a 32-bit signed integer with a count of how many artists, albums, and genres there are in total, and then each subsequent set of 4 bytes is another 32-bit signed integer representing how many tracks each _individual_ artist, album, and genre contains.

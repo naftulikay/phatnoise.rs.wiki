@@ -20,7 +20,16 @@ For our purposes, we will only consider option one above, unidirectional sync fr
 Common tab-delimited CSV file format, using pipe characters only as an example:
 
 ```
-/dos/data/${file_path}|${track_title}|${artist}|${album}|${genre}|${duration}|${source_path}|${track_number}
+/dos/data/${relative_file_path}|${track_title}|${artist}|${album}|${genre}|${duration}|${source_path}|${track_number}
 ```
 
 These variables will now be explained.
+
+<table>
+  <tbody>
+    <tr>
+      <th><code>relative_file_path</code></th>
+      <td>File path relative to the root of <code>PHTDATA</code>.</td>
+    </tr>
+  </tbody>
+</table>

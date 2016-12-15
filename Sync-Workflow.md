@@ -20,7 +20,7 @@ For our purposes, we will only consider option one above, unidirectional sync fr
 Common tab-delimited CSV file format, using pipe characters only as an example:
 
 ```
-/dos/data/${relative_file_path}|${track_title}|${artist}|${album}|${genre}|${duration}|${source_path}|${track_number}
+/dos/data/${relative_file_path}|${track_title}|${artist}|${album}|${genre}|${duration}|${source_path}|${track_number}|${album_art}
 ```
 
 These variables will now be explained.
@@ -37,7 +37,41 @@ These variables will now be explained.
     </tr>
     <tr>
       <th><code>artist</code></th>
-      <td>Album artist, artist, or <code>Unknown Artist</code> in that order of preference.</td>
+      <td>Album artist, artist, or <code>Unknown Artist</code> of the track in that order of preference.</td>
+    </tr>
+    <tr>
+      <th><code>album</code></th>
+      <td>Album name or <code>Unknown Album</code> of the track in that order of preference.</td>
+    </tr>
+    <tr>
+      <th><code>genre</code></th>
+      <td>Genre name or <code>Unknown Genre</code> in string format of the track in that order of preference.</td>
+    </tr>
+    <tr>
+      <th><code>duration</code></th>
+      <td>Integer value of duration in seconds of the given track.</td>
+    </tr>
+    <tr>
+      <th><code>source_path</code></th>
+      <td>
+        <p>Source path of the media file on the local machine.</p>
+        <blockquote>
+          <strong>NOTE:</strong> It appears that for all intents and purposes, this is not used, as this entry in the CSV is <em>empty</em> in my database files.
+        </blockquote>
+      </td>
+    </tr>
+    <tr>
+      <th><code>track_number</code></th>
+      <td>The track number.</td>
+    </tr>
+    <tr>
+      <th><code>album_art</code></th>
+      <td>
+        <p>Presumably a path to album art for each track.</p>
+        <blockquote>
+          <strong>NOTE:</strong> It is not apparent why a non-graphical interface would want access to cover art for its media files. This value seems to always be set to <code>NotFound.jpg</code> in my databases.
+        </blockquote>
+      </td>
     </tr>
   </tbody>
 </table>

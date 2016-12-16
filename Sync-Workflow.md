@@ -263,4 +263,20 @@ We will now describe in detail what each of the fields in this struct are.
   </tbody>
 </table>
 
-In short, if the one-based track ID of the current song is known, `tracks.dat` can be queried to link the current track to a playlist, a position in a playlist, an artist, a position in an artist, an album, a position in an album, a genre, and a position in a genre. 
+In short, if the one-based track ID of the current song is known, `tracks.dat` can be queried to link the current track to a playlist, a position in a playlist, an artist, a position in an artist, an album, a position in an album, a genre, and a position in a genre.
+
+## Voice Prompt Generation
+
+Voice prompts are WAV files that live in the `TTS` directory in the root of the the `PHTDATA` partition. File names are munged to conform with FAT-32 file naming limitations and a few other restrictions.
+
+For instance, the name of an album `Every Breath You Take: The Classics` in my `TTS/` directory comes out as:
+
+```
+Every Breath You Take  The Cla.wav
+```
+
+The colon has been replaced with a space character, and the character limit has been shortened to thirty characters for the file name, one character for the dot separator, and three characters for the extension (always `wav`). I have seen a script that uses the following transformation to munge the file-name properly:
+
+```
+tr '[*/\\?"><|:]' ' '
+```

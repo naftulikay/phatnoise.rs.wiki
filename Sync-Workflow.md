@@ -167,9 +167,42 @@ These files live in the following locations:
   <dd><code>Profiles/${profile_name}/Genres/alpha.db</code></dd>
 </dl>
 
+### Playlist Generation
+
+Playlists are a bit complicated in PhatNoise. For every playlist, the following files at minimum must exist:
+
+ - `Profiles/[^/]+/p\d+\.m3u`: a M3U playlist file.
+ - `Profiles/[^/]+/p\d+\.sig`: a silly implementation of RSA signing of an MD5 binary checksum of the M3U file
+ - `Profiles/[^/]+/p\d+\.idx`: an ordered listing of track ids for the M3U file referencing `tracks.idx`.
+
+Playlist IDs are zero-based, meaning that `p0.m3u` is the first playlist. It is not clear why the PhatNoise developers mixed zero and one-based counting schemes throughout their codebase.
+
+These files and their structure will be described presently.
+
+#### Playlist M3U Files
+
+These are standard M3U playlist files, localized to the PhatNoise system. An example:
+
+```
+# comment
+/data/dos/${relative_path}
+```
+
+In the example, the line prefixed by a `#` is a comment and is ignored. `${relative_path}` is the path from the root of `PHTDATA` to the media file for the playlist.
+
+#### Playlist Signature Files
+
+These files are a strange implementation of a RSA+MD5 signature scheme that is needlessly complicated. Apparently, playlists will not work unless these signature files are present and valid for each `p${index}.m3u` files at `p${index}.sig`. 
+
+Why the PhatNoise developers decided that only playlists need to be signed is not clear.
+
+#### Playlist Index Files
+
+These files simply map playlist entries in the playlist's M3U file to `tracks.idx`. Each 4 byte block in this file is a signed 32-bit little-endian integer pointing to a track id to look up in `tracks.idx` to then look up in `tracks.db` to allow playback.
+
 ### `tracks.dat` Generation
 
-Now that `tracks.db` exists, `tracks.idx` exists, and indexes for all artists, albums, and genres exist, it is now necessary to string them all together in the `tracks.dat` file. Each entry in this file can be expressed in the following 32 byte struct composed of eight 32-bit signed integers:
+Now that `tracks.db` exists, `tracks.idx` exists, indexes for all artists; albums; and genres exist, and playlist synchronization/generation/signing is complete, it is now necessary to string them all together in the `tracks.dat` file. Each entry in this file can be expressed in the following 32 byte struct composed of eight 32-bit signed integers:
 
 ```
 struct track_data {
@@ -184,6 +217,3 @@ struct track_data {
 };
 ```
 
-## Playlist Synchronization
-
-Playlist synchronization is the penultimate step required to sync a PhatNoise system. 

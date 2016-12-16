@@ -217,3 +217,6 @@ struct track_data {
 };
 ```
 
+For every track in `tracks.db` and `tracks.idx`, a `track_data` struct will exist in `tracks.dat`. Therefore, bytes 0-31 inclusive will contain data for track ID 1, which exists on the first line of `tracks.db` and exists in bytes 4-7 inclusive in `tracks.idx`. Again, this file similar to the others allows the PhatNoise system to seek in constant time and reduce computational load.
+
+

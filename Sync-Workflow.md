@@ -219,4 +219,18 @@ struct track_data {
 
 For every track in `tracks.db` and `tracks.idx`, a `track_data` struct will exist in `tracks.dat`. Therefore, bytes 0-31 inclusive will contain data for track ID 1, which exists on the first line of `tracks.db` and exists in bytes 4-7 inclusive in `tracks.idx`. Again, this file similar to the others allows the PhatNoise system to seek in constant time and reduce computational load.
 
+We will now describe in detail what each of the fields in this struct are.
 
+<table>
+  <tbody>
+    <tr>
+      <th><code>playlist</code></th>
+      <td>
+        <p>The one-based index of the first playlist in which this track appears.</p>
+        <blockquote>
+          <strong>NOTE:</strong> a value of <code>1</code> will point to the playlist located at <code>Profiles/${profile_name}/p0.idx</code> Confused yet?
+        </blockquote>
+      </td>
+    </tr>
+  </tbody>
+</table>

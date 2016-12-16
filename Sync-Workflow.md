@@ -234,10 +234,31 @@ We will now describe in detail what each of the fields in this struct are.
     </tr>
     <tr>
       <th><code>playlist_track</code></th>
-      <td>
-        <p>The one-based track id in the aforementioned playlist index file where the track appears.</p>
-        <p>As a refresher, PhatNoise will read a 32-bit integer from the playlist index file at <code>(index - 1) * 4</code> bytes in, which will be a 32-bit track ID located at <code>index * 4</code> bytes into  <code>tracks.idx</code>, which will be a 32-bit byte position in <code>tracks.db</code> to seek to for track information.</p>
-      </td>
+      <td>The one-based track id in the aforementioned playlist index file where the track appears.</td>
+    </tr>
+    <tr>
+      <th><code>genre</code></th>
+      <td>The one-based index of the genre that this track belongs to.</td>
+    </tr>
+    <tr>
+      <th><code>genre_track</code></th>
+      <td>The one-based track id in the genre index file where the track appears.</td>
+    </tr>
+    <tr>
+      <th><code>artist</code></th>
+      <td>The one-based index of the artist that this track belongs to.</td>
+    </tr>
+    <tr>
+      <th><code>artist_track</code></th>
+      <td>The one-based track id in the artist index file where the track appears.</td>
+    </tr>
+    <tr>
+      <th><code>album</code></th>
+      <td>The one-based index of the album that this track belongs to.</td>
+    </tr>
+    <tr>
+      <th><code>album_track</code></th>
+      <td>The one-based track id of the album index file where the track appears.</td>
     </tr>
   </tbody>
 </table>

@@ -275,9 +275,55 @@ For instance, the name of an album `Every Breath You Take: The Classics` in my `
 Every Breath You Take  The Cla.wav
 ```
 
-The colon has been replaced with a space character, and the character limit has been shortened to thirty characters for the file name, one character for the dot separator, and three characters for the extension (always `wav`). I have seen a script that uses the following transformation to munge the file-name properly:
+The colon has been replaced with a space character, and the character limit has been shortened to thirty characters for the file name, one character for the dot separator, and three characters for the extension (always `wav`). I have verified this character limit in my own TTS folder, which contains some 700 files:
+
+```
+$ ls TTS/ | \
+      grep -oP '^.*(?=\.wav)' | \
+      awk '{print length($0);}' | \
+      sort -n | \
+      tail -n 1
+```
+
+Basically this command lists the `TTS` directory, uses `grep` to only print the file name before `.wav`, uses `awk` to count the amount of bytes in the line`, `sort`s the output numerically, and then fetches the last (and thus, largest) value via `tail -n 1`.
+
+
+I have seen a script that uses the following transformation to munge the file-name properly:
 
 ```
 tr '[*/\\?"><|:]' ' '
 ```
 
+This seems to work well, though it might be overkill. It only appears that colons, forward slashes, and back slashes in path names aren't allowed. My own path names have non-ASCII characters, exclamation points, and more. The following regular expression only matches some non-ASCII characters in my listing:
+
+```
+[^-_a-z0-9\.\s'\[\]&,!\(\)]
+```
+
+A script I have seen does not seem to truncate the WAV files. I assume that not truncating the names works, but I don't know why PhatNoise Media Manager (which generated my voice prompts) _did_ truncate the file names.
+
+In any case, a file must be generated for each:
+
+ - Album
+ - Artist
+ - Genre
+ - Playlist
+
+and must live in `TTS/${sanitized_name}.wav`.
+
+## Conclusion
+
+In short, the following steps are required to sync a PhatNoise device:
+
+ 1. File Synchronization
+ 1. CSV "Database" Generation of `tracks.db`
+ 1. Index Generation:
+   - global `tracks.idx`
+   - per artist indexes
+   - per album indexes
+   - per genre indexes
+ 1. Playlist Generation and Signing
+ 1. `tracks.dat` Generation
+ 1. Voice Prompt Generation
+
+And _that_ is how PhatNoise syncing works.

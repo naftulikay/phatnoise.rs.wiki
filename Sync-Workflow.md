@@ -78,6 +78,8 @@ These variables will now be explained.
 
 There are four of these tab-delimited CSV databases, `tracks.db`, `artist.db`, `album.db`, and `genre.db`. The only difference between them is the apparent sort order, which is now described.
 
+The character encoding of `tracks.db` is `iso-8859-1` for my local file, which is presumably a default for windows. I hope that UTF-8 will be supported.
+
 > **NOTE:** Apparently PhatNoise no longer uses `artist.db`, `album.db`, and `genre.db`, but whatever, imma generate them anyway.
 
 ### `tracks.db` Sort Order
